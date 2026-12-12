@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>九宫格试印样排序展签</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="masthead">
+  <h1>九宫格试印样排序</h1>
+  <p class="lede">
+    试印样晾干后混了顺序。录入每张纸样的九宫格墨迹，标出首张（最先印出、上沿朝上），
+    系统会列出每个展位所有摆得通的纸号与朝向。纸号和朝向都确定时才生成展签。
+  </p>
+</header>
+
+<main>
+  <section class="panel" aria-labelledby="entry-title">
+    <h2 id="entry-title">一、录入纸样</h2>
+    <p class="hint">
+      每格点选 <b>黑</b>（未刻、沾墨）、<b>白</b>（已刻、留白）或 <b>看不清</b>。
+      纸样 1 是首张，朝向已固定为原上沿朝上。
+    </p>
+    <div id="papers" class="papers"></div>
+    <div class="row">
+      <button type="button" id="add-paper" class="btn">＋ 增加一张纸样</button>
+      <button type="button" id="remove-paper" class="btn btn-quiet">－ 移除末张</button>
+      <button type="button" id="solve" class="btn btn-primary">生成展位与展签</button>
+    </div>
+    <p id="entry-error" class="error" role="alert" hidden></p>
+  </section>
+
+  <section class="panel" aria-labelledby="evidence-title">
+    <h2 id="evidence-title">二、纸背题记（可选）</h2>
+    <p class="hint">
+      老师可凭纸背题记固定某张纸样的展位与朝向。固定条件互相矛盾时不会改动任何已有
+      展位，只会提示原因。撤下依据即解除固定，相应展签一并撤下。
+    </p>
+    <div id="evidence" class="evidence"></div>
+    <p id="conflict" class="error" role="alert" hidden></p>
+  </section>
+
+  <section class="panel" id="result-panel" aria-labelledby="result-title">
+    <h2 id="result-title">三、展位与展签</h2>
+    <div id="summary" class="summary" aria-live="polite"></div>
+    <div id="slots" class="slots"></div>
+    <div id="labels" class="labels"></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>展签页可通过 <code>docker compose up</code> 启动。</p>
+</footer>
+
+<div id="print-sheet" class="print-sheet" aria-hidden="true"></div>
+
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script src="/solver.js"></script>
+<script src="/session.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
